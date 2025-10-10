@@ -16,6 +16,9 @@ compile_commands.json
 # clangd cache
 .cache/
 
+# CPM Cache - downloaded dependencies
+_deps/
+
 # Binaries
 *.exe
 *.out
