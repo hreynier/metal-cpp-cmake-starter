@@ -24,6 +24,12 @@ include(cmake/CPM.cmake)
 include(cmake/Dependencies.cmake)
 
 # =====
+# Metal Shader Compilation
+# =====
+
+include(cmake/MetalShaders.cmake)
+
+# =====
 # Metal Library
 # =====
 # Use the metal library we defined as a subdirectory
@@ -40,3 +46,22 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     METAL_CPP
     glfw
 )
+
+# =====
+# Compile Shaders
+# =====
+
+add_metal_library_glob(shaders ${PROJECT_NAME} src/shaders)
+
+# Add compiler warnings
+if(CMAKE_CXX_COMPILER_ID MATCHES "Clang" OR CMAKE_CXX_COMPILER_ID MATCHES "GNU")
+    target_compile_options(${PROJECT_NAME} PRIVATE
+        -Wall
+        -Wextra
+        -Wpedantic
+    )
+elseif(MSVC)
+    target_compile_options(${PROJECT_NAME} PRIVATE
+        /W4
+    )
+endif()
