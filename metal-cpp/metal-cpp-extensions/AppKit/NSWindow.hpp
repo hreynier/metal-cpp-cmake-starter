@@ -39,6 +39,7 @@ namespace NS
 		public:
 			static Window*		alloc();
 			Window*				init( CGRect contentRect, WindowStyleMask styleMask, BackingStoreType backing, bool defer );
+			View *contentView() const;
 
 			void				setContentView( const View* pContentView );
 			void				makeKeyAndOrderFront( const Object* pSender );
@@ -58,6 +59,10 @@ _NS_INLINE NS::Window* NS::Window::alloc()
 _NS_INLINE NS::Window* NS::Window::init( CGRect contentRect, WindowStyleMask styleMask, BackingStoreType backing, bool defer )
 {
 	return Object::sendMessage< Window* >( this, _APPKIT_PRIVATE_SEL( initWithContentRect_styleMask_backing_defer_ ), contentRect, styleMask, backing, defer );
+}
+
+_NS_INLINE NS::View *NS::Window::contentView() const {
+  return Object::sendMessage<View *>(this, _APPKIT_PRIVATE_SEL(contentView_));
 }
 
 _NS_INLINE void NS::Window::setContentView( const NS::View* pContentView )

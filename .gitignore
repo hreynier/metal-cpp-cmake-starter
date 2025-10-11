@@ -55,9 +55,6 @@ DerivedData/
 .LSOverride
 ._*
 
-# CPM Cache (optional - comment out if you want to cache dependencies)
-_deps/
-
 # Thumbnails
 Thumbs.db
 
